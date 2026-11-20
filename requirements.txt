@@ -1,0 +1,4 @@
+# V0 uses only the Python standard library (Python 3.9+).
+# Later versions will add:
+# Faker        (V1, random names for generated cases)
+# customtkinter (V2, graphical interface)
