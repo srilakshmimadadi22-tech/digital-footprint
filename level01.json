@@ -1,0 +1,204 @@
+{
+  "level": 1,
+  "title": "Death at Warehouse 7",
+  "seed": 42,
+  "difficulty": "easy",
+  "town": "Port Varenne",
+
+  "victim": {
+    "name": "Paul Mercier",
+    "age": 42,
+    "job": "accountant at the harbour office",
+    "found_at": "Docks",
+    "found_by": "a dock worker",
+    "time_found": "06:40",
+    "time_of_death": "around 22:00",
+    "cause_of_death": "a single deep wound from a serrated blade",
+    "motive": "found hidden money in the harbour accounts"
+  },
+
+  "story": {
+    "intro": "Monday, 06:40. A dock worker finds a body behind Warehouse 7. The victim is Paul Mercier, 42, an accountant at the harbour office. Last week he told a friend: \"I found something in the books. Someone is hiding money in this port.\" Four people were out that night. Each one was in a different place, carrying a different item. One of them killed Paul.",
+    "rules": "Every suspect was in exactly one place with exactly one item, and no two shared. Use the evidence to fill the grid, then name the killer, the weapon and the place."
+  },
+
+  "suspects": [
+    {
+      "id": "S1",
+      "name": "Léo Durand",
+      "initials": "LD",
+      "pronoun": "he",
+      "job": "dock worker",
+      "relation": "owed Paul money",
+      "card_ending": "2291",
+      "phone": "+33 6 41 72 08 15"
+    },
+    {
+      "id": "S2",
+      "name": "Sara Roux",
+      "initials": "SR",
+      "pronoun": "she",
+      "job": "hotel receptionist",
+      "relation": "Paul's ex-partner",
+      "card_ending": "7730",
+      "phone": "+33 6 18 55 93 40"
+    },
+    {
+      "id": "S3",
+      "name": "Marc Blanc",
+      "initials": "MB",
+      "pronoun": "he",
+      "job": "casino manager",
+      "relation": "argued with Paul last week",
+      "card_ending": "4417",
+      "phone": "+33 6 87 20 31 66"
+    },
+    {
+      "id": "S4",
+      "name": "Nina Petit",
+      "initials": "NP",
+      "pronoun": "she",
+      "job": "Paul's assistant",
+      "relation": "knew his schedule",
+      "card_ending": "5162",
+      "phone": "+33 6 02 94 47 81"
+    }
+  ],
+
+  "weapons": [
+    {"id": "W1", "name": "Knife", "forensic_sign": "deep wound from a serrated blade"},
+    {"id": "W2", "name": "Rope", "forensic_sign": "marks around the neck"},
+    {"id": "W3", "name": "Pistol", "forensic_sign": "gunshot wound"},
+    {"id": "W4", "name": "Poison vial", "forensic_sign": "toxins in the blood"}
+  ],
+
+  "places": [
+    {"id": "P1", "name": "Docks", "description": "Dark, wet, and empty after 21:00."},
+    {"id": "P2", "name": "Casino", "description": "Loud, bright, and full of cameras."},
+    {"id": "P3", "name": "Old Hotel", "description": "Half-empty rooms and a guest wifi everyone uses."},
+    {"id": "P4", "name": "Harbour Office", "description": "Where Paul worked. Locked at night, badge entry only."}
+  ],
+
+  "solution": {
+    "assignments": {
+      "S1": {"weapon": "W3", "place": "P2"},
+      "S2": {"weapon": "W4", "place": "P3"},
+      "S3": {"weapon": "W2", "place": "P4"},
+      "S4": {"weapon": "W1", "place": "P1"}
+    },
+    "killer": "S4",
+    "weapon": "W1",
+    "place": "P1"
+  },
+
+  "clues": [
+    {
+      "id": "C1",
+      "type": "phone_record",
+      "label": "Phone record",
+      "text": "Sara Roux's phone stayed connected to the Old Hotel wifi from 21:30 until 23:10.",
+      "locked": false,
+      "cost": 0,
+      "logic": {"kind": "is", "a": "S2", "b": "P3"}
+    },
+    {
+      "id": "C2",
+      "type": "forensic_report",
+      "label": "Forensic report",
+      "text": "Paul was killed at the docks by a single deep wound from a serrated blade.",
+      "locked": false,
+      "cost": 0,
+      "logic": {"kind": "is", "a": "W1", "b": "P1"}
+    },
+    {
+      "id": "C3",
+      "type": "receipt",
+      "label": "Store receipt",
+      "text": "Hardware store, 18:04: one coil of climbing rope. Paid by card ending in 4417.",
+      "locked": false,
+      "cost": 0,
+      "logic": {"kind": "card_has", "card": "4417", "b": "W2"}
+    },
+    {
+      "id": "C4",
+      "type": "bank_record",
+      "label": "Bank record",
+      "text": "Card ending in 4417 is registered to Marc Blanc.",
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Request bank records",
+      "logic": {"kind": "card_owner", "card": "4417", "a": "S3"}
+    },
+    {
+      "id": "C5",
+      "type": "cctv",
+      "label": "Casino security",
+      "text": "At 21:20 the casino's metal detector flagged a guest carrying a pistol. Cameras show that guest stayed at the casino until closing.",
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Pull casino security logs",
+      "logic": {"kind": "is", "a": "W3", "b": "P2"}
+    },
+    {
+      "id": "C6",
+      "type": "lab_result",
+      "label": "Lab result",
+      "text": "An empty poison vial was found in a bin on the second floor of the Old Hotel.",
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Send hotel bin to the lab",
+      "logic": {"kind": "is", "a": "W4", "b": "P3"}
+    },
+    {
+      "id": "C7",
+      "type": "witness",
+      "label": "Witness",
+      "text": "Bartender: \"The man with the gun sat at my bar drinking whisky all night. Never left.\"",
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Interview the bartender",
+      "logic": {"kind": "has_pronoun", "b": "W3", "pronoun": "he"}
+    }
+  ],
+
+  "statements": [
+    {"suspect": "S1", "text": "I was at the casino bar all night. Ask the bartender.", "claims_place": "P2", "is_lie": false},
+    {"suspect": "S2", "text": "I was working the night desk at the hotel.", "claims_place": "P3", "is_lie": false},
+    {"suspect": "S3", "text": "I was at the harbour office, going through some files.", "claims_place": "P4", "is_lie": false},
+    {"suspect": "S4", "text": "I went straight home after work. I wasn't anywhere near the docks.", "claims_place": null, "is_lie": true}
+  ],
+  "statement_rule": "The innocent tell the truth. The killer always lies.",
+
+  "hints": [
+    "Start with Sara. Her phone puts her at the Old Hotel, and the poison vial was found there. So Sara had the poison at the Old Hotel.",
+    "The rope receipt was paid with card 4417, and the bank says that card is Marc's. So Marc had the rope.",
+    "Now place the weapons: the knife is at the docks (forensics), the pistol at the casino (security), the poison at the hotel. The rope can only be at the Harbour Office, so Marc was there.",
+    "The person with the pistol is a man (bartender). The men are Léo and Marc, and Marc has the rope. So Léo had the pistol at the casino.",
+    "Only one suspect, one weapon and one place are left. Compare with the statements: who lied?"
+  ],
+
+  "ending": {
+    "win": "Nina Petit killed Paul Mercier with a serrated knife at the docks. She lied about going home: the evidence puts every other suspect somewhere else.",
+    "explanation": "Sara was at the Old Hotel (the poison vial was a sleeping aid, nothing more). Léo spent the night at the casino bar with his licensed pistol. Marc was at the harbour office with the rope he had bought for his boat, reading files he should not have been reading.",
+    "cliffhanger": "But Nina had no reason to kill her boss. Her bank account shows six payments of 800 EUR in the last month, all from an account nobody can trace...",
+    "next_level": "Case 2: Follow the money",
+    "lose": "Three wrong accusations. While you were busy, the killer boarded the night ferry and the case went cold."
+  },
+
+  "settings": {
+    "actions": 4,
+    "hours": 48,
+    "hours_lost_per_wrong_accusation": 8,
+    "chances": 3,
+    "stars": {
+      "max": 3,
+      "minus_per_wrong_accusation": 1,
+      "minus_if_hints_used": 1,
+      "min_on_win": 1
+    }
+  }
+}
