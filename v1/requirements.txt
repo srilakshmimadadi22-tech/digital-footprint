@@ -1,0 +1,2 @@
+# Optional: without Faker, generated cases use a small built-in list of names.
+Faker
