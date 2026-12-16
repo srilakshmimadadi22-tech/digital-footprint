@@ -1,0 +1,289 @@
+{
+  "level": 3,
+  "title": "The night ferry",
+  "victim": {
+    "name": "Capucine Boutin",
+    "age": 0,
+    "job": "",
+    "found_at": "Lighthouse",
+    "cause_of_death": "marks around the neck",
+    "motive": ""
+  },
+  "story": {
+    "intro": "A ferry clerk copied the passenger list for the night Paul died. She did not live to hand it over. Capucine Boutin was found dead at the Lighthouse shortly after dawn. Four people were out that night, each in a different place and each carrying a different item. One of them is the killer.",
+    "rules": "Every suspect was in exactly one place with exactly one item, and no two shared. Use the evidence to fill the grid, then name the killer, the weapon and the place."
+  },
+  "suspects": [
+    {
+      "id": "G1",
+      "name": "Bertrand Delannoy",
+      "initials": "BD",
+      "pronoun": "he",
+      "job": "ferry captain",
+      "relation": "was the victim's ex-partner",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G2",
+      "name": "Geneviève Jacquet",
+      "initials": "GJ",
+      "pronoun": "she",
+      "job": "journalist",
+      "relation": "argued with the victim last week",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G3",
+      "name": "Manon Martineau",
+      "initials": "MM",
+      "pronoun": "she",
+      "job": "assistant",
+      "relation": "knew the victim's schedule",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G4",
+      "name": "Luc Foucher",
+      "initials": "LF",
+      "pronoun": "he",
+      "job": "dock worker",
+      "relation": "shared an office with the victim",
+      "card_ending": "",
+      "phone": ""
+    }
+  ],
+  "weapons": [
+    {
+      "id": "W1",
+      "name": "Rope",
+      "forensic_sign": "marks around the neck"
+    },
+    {
+      "id": "W2",
+      "name": "Boat hook",
+      "forensic_sign": "a puncture wound"
+    },
+    {
+      "id": "W3",
+      "name": "Pistol",
+      "forensic_sign": "a gunshot wound"
+    },
+    {
+      "id": "W4",
+      "name": "Poison vial",
+      "forensic_sign": "toxins in the blood"
+    }
+  ],
+  "places": [
+    {
+      "id": "P1",
+      "name": "Old Hotel",
+      "description": ""
+    },
+    {
+      "id": "P2",
+      "name": "Lighthouse",
+      "description": ""
+    },
+    {
+      "id": "P3",
+      "name": "Harbour Office",
+      "description": ""
+    },
+    {
+      "id": "P4",
+      "name": "Ferry Terminal",
+      "description": ""
+    }
+  ],
+  "solution": {
+    "assignments": {
+      "G1": {
+        "weapon": "W4",
+        "place": "P3"
+      },
+      "G2": {
+        "weapon": "W2",
+        "place": "P4"
+      },
+      "G3": {
+        "weapon": "W1",
+        "place": "P2"
+      },
+      "G4": {
+        "weapon": "W3",
+        "place": "P1"
+      }
+    },
+    "killer": "G3",
+    "weapon": "W1",
+    "place": "P2"
+  },
+  "clues": [
+    {
+      "id": "C1",
+      "type": "is",
+      "label": "Forensic report",
+      "text": "Capucine Boutin was killed at the Lighthouse. The body shows marks around the neck: the weapon was the rope.",
+      "logic": {
+        "kind": "is",
+        "a": "W1",
+        "b": "P2"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C2",
+      "type": "is",
+      "label": "Phone record",
+      "text": "Geneviève Jacquet's phone stayed connected at the Ferry Terminal all evening.",
+      "logic": {
+        "kind": "is",
+        "a": "G2",
+        "b": "P4"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C3",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Bertrand Delannoy is not the person at the Old Hotel.",
+      "logic": {
+        "kind": "not",
+        "a": "G1",
+        "b": "P1"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C4",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Manon Martineau is not the person at the Old Hotel.",
+      "logic": {
+        "kind": "not",
+        "a": "G3",
+        "b": "P1"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C5",
+      "type": "either",
+      "label": "Partial witness",
+      "text": "The person with the poison vial is either the person at the Ferry Terminal or the person at the Harbour Office.",
+      "logic": {
+        "kind": "either",
+        "a": "W4",
+        "b": "P4",
+        "c": "P3"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C6",
+      "type": "either",
+      "label": "Partial witness",
+      "text": "The person with the pistol is either the person at the Old Hotel or the person at the Harbour Office.",
+      "logic": {
+        "kind": "either",
+        "a": "W3",
+        "b": "P1",
+        "c": "P3"
+      },
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Search warrant",
+      "warrant": "G2"
+    },
+    {
+      "id": "C7",
+      "type": "has_pronoun",
+      "label": "Eyewitness",
+      "text": "The person with the poison vial is a man.",
+      "logic": {
+        "kind": "has_pronoun",
+        "b": "W4",
+        "pronoun": "he"
+      },
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Follow lead 2",
+      "warrant": ""
+    }
+  ],
+  "statements": [
+    {
+      "suspect": "G1",
+      "text": "I was at the Harbour Office all night.",
+      "is_lie": false,
+      "claims_place": "P3"
+    },
+    {
+      "suspect": "G2",
+      "text": "I was at the Ferry Terminal all night.",
+      "is_lie": false,
+      "claims_place": "P4"
+    },
+    {
+      "suspect": "G3",
+      "text": "I was at the Ferry Terminal all night.",
+      "is_lie": true,
+      "claims_place": "P4"
+    },
+    {
+      "suspect": "G4",
+      "text": "I was at the Old Hotel all night.",
+      "is_lie": false,
+      "claims_place": "P1"
+    }
+  ],
+  "statement_rule": "The innocent tell the truth. The killer always lies.",
+  "hints": [
+    "Start with the forensic report: it ties the murder weapon to the murder place. Tick that cell.",
+    "The phone record fixes where Geneviève Jacquet was. Cross out that place for everyone else.",
+    "Geneviève Jacquet was carrying the boat hook.",
+    "The rope was carried by a woman."
+  ],
+  "headlines": [
+    "Capucine Boutin found dead at the Lighthouse",
+    "Four people questioned overnight"
+  ],
+  "ending": {
+    "win": "Manon Martineau killed Capucine Boutin with the rope at the Lighthouse.",
+    "lose": "Three wrong accusations. The killer boarded the night ferry and the case went cold.",
+    "lose_time": "The clock ran out. The killer boarded the night ferry and the case went cold.",
+    "next_level": "Case 4: Room 214"
+  },
+  "settings": {
+    "time_limit_seconds": 820,
+    "questions": 3,
+    "seconds_lost_per_hint": 30
+  }
+}

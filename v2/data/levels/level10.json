@@ -1,0 +1,274 @@
+{
+  "level": 10,
+  "title": "The Ledger",
+  "victim": {
+    "name": "Étienne Grégoire",
+    "age": 0,
+    "job": "",
+    "found_at": "Fish Market",
+    "cause_of_death": "marks around the neck",
+    "motive": ""
+  },
+  "story": {
+    "intro": "You know who runs Port Varenne. Their bookkeeper offered to testify, and was killed the night before court. Étienne Grégoire was found dead at the Fish Market shortly after dawn. Four people were out that night, each in a different place and each carrying a different item. One of them is the killer.",
+    "rules": "Every suspect was in exactly one place with exactly one item, and no two shared. Use the evidence to fill the grid, then name the killer, the weapon and the place."
+  },
+  "suspects": [
+    {
+      "id": "G1",
+      "name": "Daniel Coulon",
+      "initials": "DC",
+      "pronoun": "he",
+      "job": "antique dealer",
+      "relation": "argued with the victim last week",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G2",
+      "name": "Susanne Rolland",
+      "initials": "SR",
+      "pronoun": "she",
+      "job": "assistant",
+      "relation": "shared an office with the victim",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G3",
+      "name": "Sabine Cohen",
+      "initials": "SC",
+      "pronoun": "she",
+      "job": "casino manager",
+      "relation": "was the victim's ex-partner",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G4",
+      "name": "Gilbert Benoit",
+      "initials": "GB",
+      "pronoun": "he",
+      "job": "receptionist",
+      "relation": "was being sued by the victim",
+      "card_ending": "",
+      "phone": ""
+    }
+  ],
+  "weapons": [
+    {
+      "id": "W1",
+      "name": "Boat hook",
+      "forensic_sign": "a puncture wound"
+    },
+    {
+      "id": "W2",
+      "name": "Poison vial",
+      "forensic_sign": "toxins in the blood"
+    },
+    {
+      "id": "W3",
+      "name": "Rope",
+      "forensic_sign": "marks around the neck"
+    },
+    {
+      "id": "W4",
+      "name": "Crowbar",
+      "forensic_sign": "a fractured skull"
+    }
+  ],
+  "places": [
+    {
+      "id": "P1",
+      "name": "Cathedral Steps",
+      "description": ""
+    },
+    {
+      "id": "P2",
+      "name": "Old Hotel",
+      "description": ""
+    },
+    {
+      "id": "P3",
+      "name": "Casino",
+      "description": ""
+    },
+    {
+      "id": "P4",
+      "name": "Fish Market",
+      "description": ""
+    }
+  ],
+  "solution": {
+    "assignments": {
+      "G1": {
+        "weapon": "W1",
+        "place": "P2"
+      },
+      "G2": {
+        "weapon": "W2",
+        "place": "P1"
+      },
+      "G3": {
+        "weapon": "W3",
+        "place": "P4"
+      },
+      "G4": {
+        "weapon": "W4",
+        "place": "P3"
+      }
+    },
+    "killer": "G3",
+    "weapon": "W3",
+    "place": "P4"
+  },
+  "clues": [
+    {
+      "id": "C1",
+      "type": "is",
+      "label": "Forensic report",
+      "text": "Étienne Grégoire was killed at the Fish Market. The body shows marks around the neck: the weapon was the rope.",
+      "logic": {
+        "kind": "is",
+        "a": "W3",
+        "b": "P4"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C2",
+      "type": "is",
+      "label": "Phone record",
+      "text": "Daniel Coulon's phone stayed connected at the Old Hotel all evening.",
+      "logic": {
+        "kind": "is",
+        "a": "G1",
+        "b": "P2"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C3",
+      "type": "either",
+      "label": "Partial witness",
+      "text": "The person with the boat hook is either the person at the Cathedral Steps or the person at the Old Hotel.",
+      "logic": {
+        "kind": "either",
+        "a": "W1",
+        "b": "P1",
+        "c": "P2"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C4",
+      "type": "is",
+      "label": "Surveillance match",
+      "text": "The person with the poison vial and the person at the Cathedral Steps are one and the same.",
+      "logic": {
+        "kind": "is",
+        "a": "W2",
+        "b": "P1"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C5",
+      "type": "if_then",
+      "label": "Informant's tip",
+      "text": "If Daniel Coulon is the person with the boat hook, then Susanne Rolland is the person at the Cathedral Steps.",
+      "logic": {
+        "kind": "if_then",
+        "a": "G1",
+        "b": "W1",
+        "c": "G2",
+        "d": "P1"
+      },
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Search warrant",
+      "warrant": "G1"
+    },
+    {
+      "id": "C6",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Sabine Cohen is not the person at the Casino.",
+      "logic": {
+        "kind": "not",
+        "a": "G3",
+        "b": "P3"
+      },
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Follow lead 2",
+      "warrant": ""
+    }
+  ],
+  "statements": [
+    {
+      "suspect": "G1",
+      "text": "I was at the Old Hotel all night.",
+      "is_lie": false,
+      "claims_place": "P2"
+    },
+    {
+      "suspect": "G2",
+      "text": "I was at the Cathedral Steps all night.",
+      "is_lie": false,
+      "claims_place": "P1"
+    },
+    {
+      "suspect": "G3",
+      "text": "I was at the Casino all night.",
+      "is_lie": true,
+      "claims_place": "P3"
+    },
+    {
+      "suspect": "G4",
+      "text": "I was at the Casino all night.",
+      "is_lie": false,
+      "claims_place": "P3"
+    }
+  ],
+  "statement_rule": "The innocent tell the truth. The killer always lies.",
+  "hints": [
+    "Start with the forensic report: it ties the murder weapon to the murder place. Tick that cell.",
+    "The phone record fixes where Daniel Coulon was. Cross out that place for everyone else.",
+    "Daniel Coulon was carrying the boat hook.",
+    "The rope was carried by a woman."
+  ],
+  "headlines": [
+    "Étienne Grégoire found dead at the Fish Market",
+    "Four people questioned overnight"
+  ],
+  "ending": {
+    "win": "Sabine Cohen killed Étienne Grégoire with the rope at the Fish Market.",
+    "lose": "Three wrong accusations. The killer boarded the night ferry and the case went cold.",
+    "lose_time": "The clock ran out. The killer boarded the night ferry and the case went cold.",
+    "cliffhanger": "The Ledger is closed. For the first time in ten cases, the night ferry leaves Port Varenne with nobody running for it."
+  },
+  "settings": {
+    "time_limit_seconds": 540,
+    "questions": 2,
+    "seconds_lost_per_hint": 45
+  }
+}

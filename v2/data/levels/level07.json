@@ -1,0 +1,289 @@
+{
+  "level": 7,
+  "title": "The informant",
+  "victim": {
+    "name": "Marine Gaillard",
+    "age": 0,
+    "job": "",
+    "found_at": "Old Hotel",
+    "cause_of_death": "a puncture wound",
+    "motive": ""
+  },
+  "story": {
+    "intro": "Your source inside the gang asked to meet. Someone reached them first. Marine Gaillard was found dead at the Old Hotel shortly after dawn. Four people were out that night, each in a different place and each carrying a different item. One of them is the killer.",
+    "rules": "Every suspect was in exactly one place with exactly one item, and no two shared. Use the evidence to fill the grid, then name the killer, the weapon and the place."
+  },
+  "suspects": [
+    {
+      "id": "G1",
+      "name": "Émilie Diallo",
+      "initials": "ÉD",
+      "pronoun": "she",
+      "job": "journalist",
+      "relation": "was the victim's ex-partner",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G2",
+      "name": "Vincent Hamel",
+      "initials": "VH",
+      "pronoun": "he",
+      "job": "receptionist",
+      "relation": "owed the victim money",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G3",
+      "name": "Antoinette Humbert",
+      "initials": "AH",
+      "pronoun": "she",
+      "job": "ferry captain",
+      "relation": "shared an office with the victim",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G4",
+      "name": "Thibault Boutin",
+      "initials": "TB",
+      "pronoun": "he",
+      "job": "pharmacist",
+      "relation": "argued with the victim last week",
+      "card_ending": "",
+      "phone": ""
+    }
+  ],
+  "weapons": [
+    {
+      "id": "W1",
+      "name": "Boat hook",
+      "forensic_sign": "a puncture wound"
+    },
+    {
+      "id": "W2",
+      "name": "Brass lamp",
+      "forensic_sign": "a heavy blow"
+    },
+    {
+      "id": "W3",
+      "name": "Pistol",
+      "forensic_sign": "a gunshot wound"
+    },
+    {
+      "id": "W4",
+      "name": "Crowbar",
+      "forensic_sign": "a fractured skull"
+    }
+  ],
+  "places": [
+    {
+      "id": "P1",
+      "name": "Lighthouse",
+      "description": ""
+    },
+    {
+      "id": "P2",
+      "name": "Docks",
+      "description": ""
+    },
+    {
+      "id": "P3",
+      "name": "Ferry Terminal",
+      "description": ""
+    },
+    {
+      "id": "P4",
+      "name": "Old Hotel",
+      "description": ""
+    }
+  ],
+  "solution": {
+    "assignments": {
+      "G1": {
+        "weapon": "W3",
+        "place": "P2"
+      },
+      "G2": {
+        "weapon": "W2",
+        "place": "P1"
+      },
+      "G3": {
+        "weapon": "W4",
+        "place": "P3"
+      },
+      "G4": {
+        "weapon": "W1",
+        "place": "P4"
+      }
+    },
+    "killer": "G4",
+    "weapon": "W1",
+    "place": "P4"
+  },
+  "clues": [
+    {
+      "id": "C1",
+      "type": "is",
+      "label": "Forensic report",
+      "text": "Marine Gaillard was killed at the Old Hotel. The body shows a puncture wound: the weapon was the boat hook.",
+      "logic": {
+        "kind": "is",
+        "a": "W1",
+        "b": "P4"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C2",
+      "type": "is",
+      "label": "Phone record",
+      "text": "Émilie Diallo's phone stayed connected at the Docks all evening.",
+      "logic": {
+        "kind": "is",
+        "a": "G1",
+        "b": "P2"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C3",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Vincent Hamel is not the person with the boat hook.",
+      "logic": {
+        "kind": "not",
+        "a": "G2",
+        "b": "W1"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C4",
+      "type": "is",
+      "label": "Surveillance match",
+      "text": "The person with the brass lamp and the person at the Lighthouse are one and the same.",
+      "logic": {
+        "kind": "is",
+        "a": "W2",
+        "b": "P1"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C5",
+      "type": "has_pronoun",
+      "label": "Eyewitness",
+      "text": "The person with the boat hook is a man.",
+      "logic": {
+        "kind": "has_pronoun",
+        "b": "W1",
+        "pronoun": "he"
+      },
+      "locked": false,
+      "cost": 0,
+      "hours": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C6",
+      "type": "if_then",
+      "label": "Informant's tip",
+      "text": "If Thibault Boutin is the person with the boat hook, then Antoinette Humbert is the person at the Ferry Terminal.",
+      "logic": {
+        "kind": "if_then",
+        "a": "G4",
+        "b": "W1",
+        "c": "G3",
+        "d": "P3"
+      },
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Search warrant",
+      "warrant": "G1"
+    },
+    {
+      "id": "C7",
+      "type": "is",
+      "label": "Surveillance match",
+      "text": "The person with the pistol and the person at the Docks are one and the same.",
+      "logic": {
+        "kind": "is",
+        "a": "W3",
+        "b": "P2"
+      },
+      "locked": true,
+      "cost": 1,
+      "hours": 6,
+      "unlock_label": "Follow lead 2",
+      "warrant": ""
+    }
+  ],
+  "statements": [
+    {
+      "suspect": "G1",
+      "text": "I was at the Docks all night.",
+      "is_lie": false,
+      "claims_place": "P2"
+    },
+    {
+      "suspect": "G2",
+      "text": "I was at the Lighthouse all night.",
+      "is_lie": false,
+      "claims_place": "P1"
+    },
+    {
+      "suspect": "G3",
+      "text": "I was at the Ferry Terminal all night.",
+      "is_lie": false,
+      "claims_place": "P3"
+    },
+    {
+      "suspect": "G4",
+      "text": "I was at the Docks all night.",
+      "is_lie": true,
+      "claims_place": "P2"
+    }
+  ],
+  "statement_rule": "The innocent tell the truth. The killer always lies.",
+  "hints": [
+    "Start with the forensic report: it ties the murder weapon to the murder place. Tick that cell.",
+    "The phone record fixes where Émilie Diallo was. Cross out that place for everyone else.",
+    "Émilie Diallo was carrying the pistol.",
+    "The boat hook was carried by a man."
+  ],
+  "headlines": [
+    "Marine Gaillard found dead at the Old Hotel",
+    "Four people questioned overnight"
+  ],
+  "ending": {
+    "win": "Thibault Boutin killed Marine Gaillard with the boat hook at the Old Hotel.",
+    "lose": "Three wrong accusations. The killer boarded the night ferry and the case went cold.",
+    "lose_time": "The clock ran out. The killer boarded the night ferry and the case went cold.",
+    "next_level": "Case 8: Paper trail"
+  },
+  "settings": {
+    "time_limit_seconds": 660,
+    "questions": 2,
+    "seconds_lost_per_hint": 45
+  }
+}
