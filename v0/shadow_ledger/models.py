@@ -58,7 +58,6 @@ class Clue:
     logic: Dict[str, str]
     locked: bool = False
     cost: int = 0
-    hours: int = 0
     unlock_label: str = ""
 
 
@@ -102,8 +101,6 @@ class Settings:
     """Difficulty settings of a level."""
 
     actions: int = 4
-    hours: int = 48
-    hours_lost_per_wrong_accusation: int = 8
     chances: int = 3
     time_limit: int = 900
     seconds_per_unlock: int = 60

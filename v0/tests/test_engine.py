@@ -26,7 +26,8 @@ class EngineTests(unittest.TestCase):
     def test_unlock_spends_an_action_and_time(self):
         self.game.unlock("C4")
         self.assertEqual(self.game.actions_left, 3)
-        self.assertEqual(self.game.hours_left, 42)
+        self.assertEqual(self.game.seconds_left,
+                         900 - self.game.case.settings.seconds_per_unlock)
         self.assertEqual(len(self.game.visible_clues()), 4)
 
     def test_cannot_unlock_twice(self):
@@ -103,6 +104,11 @@ class GridTests(unittest.TestCase):
         self.assertEqual(grid.get("SW", 0, 3), CROSS)
         self.assertEqual(grid.get("SW", 3, 0), CROSS)
         self.assertEqual(grid.get("SW", 1, 1), 0)
+        grid.set("SW", 2, 2, TICK)
+        grid.set("SW", 0, 0, 0)          # taking the tick away again
+        self.assertEqual(grid.get("SW", 0, 3), 0)
+        self.assertEqual(grid.get("SW", 3, 0), 0)
+        self.assertEqual(grid.get("SW", 0, 2), CROSS)   # still due to (2, 2)
 
     def test_cycle(self):
         grid = DeductionGrid(4)

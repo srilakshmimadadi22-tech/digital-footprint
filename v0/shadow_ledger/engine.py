@@ -63,15 +63,6 @@ class Game:
         return self.case.settings.actions - spent
 
     @property
-    def hours_left(self) -> int:
-        """Time left on the clock, in hours (never below zero)."""
-        settings = self.case.settings
-        spent = sum(self.case.clue(cid).hours for cid in self.state.unlocked)
-        spent += (self.state.wrong_accusations
-                  * settings.hours_lost_per_wrong_accusation)
-        return max(0, settings.hours - spent)
-
-    @property
     def seconds_left(self) -> int:
         """Live countdown: real seconds left before the killer escapes.
 

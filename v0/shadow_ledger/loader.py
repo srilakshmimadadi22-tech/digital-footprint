@@ -76,9 +76,6 @@ def case_from_dict(data: dict) -> Case:
     settings_data = data.get("settings", {})
     settings = Settings(
         actions=settings_data.get("actions", 4),
-        hours=settings_data.get("hours", 48),
-        hours_lost_per_wrong_accusation=settings_data.get(
-            "hours_lost_per_wrong_accusation", 8),
         chances=settings_data.get("chances", 3),
         time_limit=settings_data.get("time_limit_seconds", 900),
         seconds_per_unlock=settings_data.get("seconds_lost_per_unlock", 60),

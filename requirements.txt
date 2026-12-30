@@ -1,4 +1,4 @@
-# V0 uses only the Python standard library (Python 3.9+).
-# Later versions will add:
-# Faker        (V1, random names for generated cases)
-# customtkinter (V2, graphical interface)
+# V0 uses only the Python standard library (Python 3.9+, with Tkinter).
+# V1 and V2 can optionally use Faker for more varied names in random cases.
+# Without it, a built-in list of names is used.
+Faker

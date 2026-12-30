@@ -37,12 +37,14 @@ class DeductionGrid:
 
         When a TICK is placed and ``auto_cross`` is True, every other
         empty cell in the same row and column becomes a CROSS, because
-        only one item can match.
+        only one item can match. When a TICK is taken away, those crosses
+        are taken away again, unless another TICK still explains them.
         """
         self._check(subgrid, row, col)
         if value not in SYMBOLS:
             raise ValueError(f"Invalid cell value: {value}")
         grid = self.cells[subgrid]
+        old = grid[row][col]
         grid[row][col] = value
         if value == TICK and auto_cross:
             for i in range(self.size):
@@ -50,6 +52,16 @@ class DeductionGrid:
                     grid[row][i] = CROSS
                 if i != row and grid[i][col] == EMPTY:
                     grid[i][col] = CROSS
+        elif old == TICK and auto_cross:
+            for r, c in ([(row, i) for i in range(self.size) if i != col]
+                         + [(i, col) for i in range(self.size) if i != row]):
+                if grid[r][c] == CROSS and not self._has_tick(grid, r, c):
+                    grid[r][c] = EMPTY
+
+    def _has_tick(self, grid: List[List[int]], row: int, col: int) -> bool:
+        """True if another cell in this row or column holds a TICK."""
+        return (any(grid[row][i] == TICK for i in range(self.size))
+                or any(grid[i][col] == TICK for i in range(self.size)))
 
     def cycle(self, subgrid: str, row: int, col: int,
               auto_cross: bool = True) -> int:

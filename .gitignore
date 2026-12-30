@@ -3,6 +3,10 @@ __pycache__/
 .venv/
 saves/
 *.tmp
-.idea/
-Claude outputs/
 .DS_Store
+.idea/
+GROUP-*.zip
+/shadow_ledger/
+/shadow_ledger 2/
+report.docx
+report.pdf.zip

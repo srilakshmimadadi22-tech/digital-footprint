@@ -62,10 +62,15 @@ def choose(prompt, options):
     return None
 
 
+def clock(seconds):
+    """Format seconds as MM:SS, the same way the window shows time."""
+    return f"{seconds // 60:02d}:{seconds % 60:02d}"
+
+
 def show_status(game):
     """Print the bar with time, actions, clues and chances."""
     clues = f"{len(game.visible_clues())}/{len(game.case.clues)}"
-    print(f"\n[ Level {game.case.level} | Time {game.hours_left}h | "
+    print(f"\n[ Level {game.case.level} | Time left {clock(game.seconds_left)} | "
           f"Actions {game.actions_left} | Clues {clues} | "
           f"Chances {game.chances_left} ]")
 
@@ -93,7 +98,8 @@ def show_clues(game):
         print()
     for clue in game.locked_clues():
         print(f"  LOCKED [{clue.label}] - {clue.unlock_label} "
-              f"(costs {clue.cost} action, {clue.hours}h)")
+              f"(costs {clue.cost} action, "
+              f"{clock(game.case.settings.seconds_per_unlock)})")
 
 
 def show_statements(case):

@@ -12,7 +12,7 @@
     "found_by": "a dock worker",
     "time_found": "06:40",
     "time_of_death": "around 22:00",
-    "cause_of_death": "a single deep wound from a serrated blade",
+    "cause_of_death": "not yet confirmed",
     "motive": "found hidden money in the harbour accounts"
   },
   "story": {
@@ -146,13 +146,13 @@
       "id": "C2",
       "type": "forensic_report",
       "label": "Forensic report",
-      "text": "Paul was killed at the docks by a single deep wound from a serrated blade.",
+      "text": "Paul was killed at the docks. There are no rope marks on the body: whatever the weapon was, it was not the rope.",
       "locked": false,
       "cost": 0,
       "logic": {
-        "kind": "is",
-        "a": "W1",
-        "b": "P1"
+        "kind": "not",
+        "a": "P1",
+        "b": "W2"
       }
     },
     {
@@ -175,7 +175,6 @@
       "text": "Card ending in 4417 is registered to Marc Blanc.",
       "locked": true,
       "cost": 1,
-      "hours": 6,
       "unlock_label": "Request bank records",
       "logic": {
         "kind": "card_owner",
@@ -190,7 +189,6 @@
       "text": "At 21:20 the casino's metal detector flagged a guest carrying a pistol. Cameras show that guest stayed at the casino until closing.",
       "locked": true,
       "cost": 1,
-      "hours": 6,
       "unlock_label": "Pull casino security logs",
       "logic": {
         "kind": "is",
@@ -205,7 +203,6 @@
       "text": "An empty poison vial was found in a bin on the second floor of the Old Hotel.",
       "locked": true,
       "cost": 1,
-      "hours": 6,
       "unlock_label": "Send hotel bin to the lab",
       "logic": {
         "kind": "is",
@@ -220,7 +217,6 @@
       "text": "Bartender: \"The man with the gun sat at my bar drinking whisky all night. Never left.\"",
       "locked": true,
       "cost": 1,
-      "hours": 6,
       "unlock_label": "Interview the bartender",
       "logic": {
         "kind": "has_pronoun",
@@ -257,11 +253,11 @@
   ],
   "statement_rule": "The innocent tell the truth. The killer always lies.",
   "hints": [
-    "Start with Sara. Her phone puts her at the Old Hotel, and the poison vial was found there. So Sara had the poison at the Old Hotel.",
+    "Start with the free clues. Sara's phone puts her at the Old Hotel: tick it. Forensics only tells you that the rope was not used at the docks.",
     "The rope receipt was paid with card 4417, and the bank says that card is Marc's. So Marc had the rope.",
-    "Now place the weapons: the knife is at the docks (forensics), the pistol at the casino (security), the poison at the hotel. The rope can only be at the Harbour Office, so Marc was there.",
-    "The person with the pistol is a man (bartender). The men are Léo and Marc, and Marc has the rope. So Léo had the pistol at the casino.",
-    "Only one suspect, one weapon and one place are left. Compare with the statements: who lied?"
+    "The casino security lead puts the pistol at the casino, and the bartender says the person with the gun is a man. The men are Léo and Marc, and Marc has the rope. So Léo had the pistol at the casino.",
+    "The poison vial was found at the Old Hotel, where Sara was, so Sara had the poison. The only weapon left is the knife, so Nina had it.",
+    "Marc and Nina are left for the Docks and the Harbour Office. The rope was not at the docks, so Marc was at the Harbour Office and Nina at the Docks. Compare with the statements: who lied?"
   ],
   "ending": {
     "win": "Nina Petit killed Paul Mercier with a serrated knife at the docks. She lied about going home: the evidence puts every other suspect somewhere else.",
@@ -273,8 +269,6 @@
   },
   "settings": {
     "actions": 4,
-    "hours": 48,
-    "hours_lost_per_wrong_accusation": 8,
     "chances": 3,
     "time_limit_seconds": 900,
     "seconds_lost_per_unlock": 60,
