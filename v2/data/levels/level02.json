@@ -1,0 +1,283 @@
+{
+  "level": 2,
+  "title": "Follow the money",
+  "victim": {
+    "name": "Adrien Marie",
+    "age": 51,
+    "job": "businessman (owner of the shell company)",
+    "found_at": "Docks",
+    "cause_of_death": "a puncture wound or a deep wound from a blade (not yet confirmed)",
+    "motive": ""
+  },
+  "story": {
+    "intro": "The payments to Nina Petit came from a company with no staff and no office. The man who registered it has just turned up dead. Adrien Marie was found dead at the Docks shortly after dawn. Four people were out that night, each in a different place and each carrying a different item. One of them is the killer.",
+    "rules": "Every suspect was in exactly one place with exactly one item, and no two shared. Use the evidence to fill the grid, then name the killer, the weapon and the place."
+  },
+  "suspects": [
+    {
+      "id": "G1",
+      "name": "Adélaïde Charrier",
+      "initials": "AC",
+      "pronoun": "she",
+      "job": "ferry captain",
+      "relation": "owed the victim money",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G2",
+      "name": "Isaac Merle",
+      "initials": "IM",
+      "pronoun": "he",
+      "job": "casino manager",
+      "relation": "knew the victim's schedule",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G3",
+      "name": "Céline Deschamps",
+      "initials": "CD",
+      "pronoun": "she",
+      "job": "antique dealer",
+      "relation": "shared an office with the victim",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G4",
+      "name": "William Joseph",
+      "initials": "WJ",
+      "pronoun": "he",
+      "job": "dock worker",
+      "relation": "was the victim's ex-partner",
+      "card_ending": "",
+      "phone": ""
+    }
+  ],
+  "weapons": [
+    {
+      "id": "W1",
+      "name": "Knife",
+      "forensic_sign": "a deep wound from a blade"
+    },
+    {
+      "id": "W2",
+      "name": "Pistol",
+      "forensic_sign": "a gunshot wound"
+    },
+    {
+      "id": "W3",
+      "name": "Boat hook",
+      "forensic_sign": "a puncture wound"
+    },
+    {
+      "id": "W4",
+      "name": "Flare gun",
+      "forensic_sign": "severe burns"
+    }
+  ],
+  "places": [
+    {
+      "id": "P1",
+      "name": "Docks",
+      "description": ""
+    },
+    {
+      "id": "P2",
+      "name": "Harbour Office",
+      "description": ""
+    },
+    {
+      "id": "P3",
+      "name": "Cathedral Steps",
+      "description": ""
+    },
+    {
+      "id": "P4",
+      "name": "Casino",
+      "description": ""
+    }
+  ],
+  "solution": {
+    "assignments": {
+      "G1": {
+        "weapon": "W4",
+        "place": "P4"
+      },
+      "G2": {
+        "weapon": "W2",
+        "place": "P3"
+      },
+      "G3": {
+        "weapon": "W3",
+        "place": "P1"
+      },
+      "G4": {
+        "weapon": "W1",
+        "place": "P2"
+      }
+    },
+    "killer": "G3",
+    "weapon": "W3",
+    "place": "P1"
+  },
+  "clues": [
+    {
+      "id": "C1",
+      "type": "is",
+      "label": "Forensic report",
+      "text": "Adrien Marie was killed at the Docks. The body shows a puncture wound or a deep wound from a blade; the lab cannot yet say which, so the weapon was either the boat hook or the knife.",
+      "logic": {
+        "kind": "either",
+        "a": "P1",
+        "b": "W3",
+        "c": "W1"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C2",
+      "type": "is",
+      "label": "Phone record",
+      "text": "William Joseph's phone stayed connected at the Harbour Office all evening.",
+      "logic": {
+        "kind": "is",
+        "a": "G4",
+        "b": "P2"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C3",
+      "type": "not_pronoun",
+      "label": "Eyewitness",
+      "text": "The person at the Docks is not a man.",
+      "logic": {
+        "kind": "not_pronoun",
+        "b": "P1",
+        "pronoun": "he"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C4",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Adélaïde Charrier is not the person with the boat hook.",
+      "logic": {
+        "kind": "not",
+        "a": "G1",
+        "b": "W3"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C5",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Isaac Merle is not the person at the Casino.",
+      "logic": {
+        "kind": "not",
+        "a": "G2",
+        "b": "P4"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C6",
+      "type": "is",
+      "label": "Surveillance match",
+      "text": "The person with the pistol and the person at the Cathedral Steps are one and the same.",
+      "logic": {
+        "kind": "is",
+        "a": "W2",
+        "b": "P3"
+      },
+      "locked": true,
+      "cost": 1,
+      "unlock_label": "Search warrant",
+      "warrant": "G4"
+    },
+    {
+      "id": "C7",
+      "type": "has_pronoun",
+      "label": "Eyewitness",
+      "text": "The person with the knife is a man.",
+      "logic": {
+        "kind": "has_pronoun",
+        "b": "W1",
+        "pronoun": "he"
+      },
+      "locked": true,
+      "cost": 1,
+      "unlock_label": "Follow lead 2",
+      "warrant": ""
+    }
+  ],
+  "statements": [
+    {
+      "suspect": "G1",
+      "text": "I was at the Casino all night.",
+      "is_lie": false,
+      "claims_place": "P4"
+    },
+    {
+      "suspect": "G2",
+      "text": "I was at the Cathedral Steps all night.",
+      "is_lie": false,
+      "claims_place": "P3"
+    },
+    {
+      "suspect": "G3",
+      "text": "I was at the Casino all night.",
+      "is_lie": true,
+      "claims_place": "P4"
+    },
+    {
+      "suspect": "G4",
+      "text": "I was at the Harbour Office all night.",
+      "is_lie": false,
+      "claims_place": "P2"
+    }
+  ],
+  "statement_rule": "The innocent tell the truth. The killer always lies.",
+  "hints": [
+    "Start with the forensic report: the murder happened at the Docks, with either the boat hook or the knife. The other clues tell you which.",
+    "The phone record fixes where William Joseph was. Cross out that place for everyone else.",
+    "William Joseph was carrying the knife.",
+    "The boat hook was carried by a woman."
+  ],
+  "headlines": [
+    "Adrien Marie found dead at the Docks",
+    "Four people questioned overnight"
+  ],
+  "ending": {
+    "win": "Céline Deschamps killed Adrien Marie with the boat hook at the Docks.",
+    "lose": "Three wrong accusations. The killer boarded the night ferry and the case went cold.",
+    "lose_time": "The clock ran out. The killer boarded the night ferry and the case went cold.",
+    "next_level": "Case 3: The night ferry",
+    "cliffhanger": "The shell company's papers list one more name: a ferry clerk who copied the passenger list on the night Paul died."
+  },
+  "settings": {
+    "actions": 2,
+    "time_limit_seconds": 660,
+    "questions": 3,
+    "seconds_lost_per_hint": 30
+  }
+}

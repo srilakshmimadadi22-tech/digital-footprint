@@ -1,0 +1,300 @@
+{
+  "level": 9,
+  "title": "Last light",
+  "victim": {
+    "name": "Marianne Schmitt",
+    "age": 44,
+    "job": "police inspector",
+    "found_at": "Cathedral Steps",
+    "cause_of_death": "severe burns or toxins in the blood (not yet confirmed)",
+    "motive": ""
+  },
+  "story": {
+    "intro": "Every invoice carries the same initials, someone inside the police. The officer who worked that out is dead. Marianne Schmitt was found dead at the Cathedral Steps shortly after dawn. Four people were out that night, each in a different place and each carrying a different item. One of them is the killer.",
+    "rules": "Every suspect was in exactly one place with exactly one item, and no two shared. Use the evidence to fill the grid, then name the killer, the weapon and the place."
+  },
+  "suspects": [
+    {
+      "id": "G1",
+      "name": "Grégoire Lombard",
+      "initials": "GL",
+      "pronoun": "he",
+      "job": "dock worker",
+      "relation": "argued with the victim last week",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G2",
+      "name": "Vincent Legendre",
+      "initials": "VL",
+      "pronoun": "he",
+      "job": "police officer",
+      "relation": "knew the victim's schedule",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G3",
+      "name": "Constance Pasquier",
+      "initials": "CP",
+      "pronoun": "she",
+      "job": "pharmacist",
+      "relation": "owed the victim money",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G4",
+      "name": "Andrée Wagner",
+      "initials": "AW",
+      "pronoun": "she",
+      "job": "casino manager",
+      "relation": "was being sued by the victim",
+      "card_ending": "",
+      "phone": ""
+    }
+  ],
+  "weapons": [
+    {
+      "id": "W1",
+      "name": "Poison vial",
+      "forensic_sign": "toxins in the blood"
+    },
+    {
+      "id": "W2",
+      "name": "Rope",
+      "forensic_sign": "marks around the neck"
+    },
+    {
+      "id": "W3",
+      "name": "Flare gun",
+      "forensic_sign": "severe burns"
+    },
+    {
+      "id": "W4",
+      "name": "Boat hook",
+      "forensic_sign": "a puncture wound"
+    }
+  ],
+  "places": [
+    {
+      "id": "P1",
+      "name": "Docks",
+      "description": ""
+    },
+    {
+      "id": "P2",
+      "name": "Lighthouse",
+      "description": ""
+    },
+    {
+      "id": "P3",
+      "name": "Cathedral Steps",
+      "description": ""
+    },
+    {
+      "id": "P4",
+      "name": "Harbour Office",
+      "description": ""
+    }
+  ],
+  "solution": {
+    "assignments": {
+      "G1": {
+        "weapon": "W4",
+        "place": "P4"
+      },
+      "G2": {
+        "weapon": "W3",
+        "place": "P3"
+      },
+      "G3": {
+        "weapon": "W1",
+        "place": "P1"
+      },
+      "G4": {
+        "weapon": "W2",
+        "place": "P2"
+      }
+    },
+    "killer": "G2",
+    "weapon": "W3",
+    "place": "P3"
+  },
+  "clues": [
+    {
+      "id": "C1",
+      "type": "is",
+      "label": "Forensic report",
+      "text": "Marianne Schmitt was killed at the Cathedral Steps. The body shows severe burns or toxins in the blood; the lab cannot yet say which, so the weapon was either the flare gun or the poison vial.",
+      "logic": {
+        "kind": "either",
+        "a": "P3",
+        "b": "W3",
+        "c": "W1"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C8",
+      "type": "alibi",
+      "label": "Alibi check",
+      "text": "Constance Pasquier is not the person with the flare gun.",
+      "logic": {
+        "kind": "not",
+        "a": "G3",
+        "b": "W3"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C2",
+      "type": "is",
+      "label": "Phone record",
+      "text": "Constance Pasquier's phone stayed connected at the Docks all evening.",
+      "logic": {
+        "kind": "is",
+        "a": "G3",
+        "b": "P1"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C3",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Grégoire Lombard is not the person with the flare gun.",
+      "logic": {
+        "kind": "not",
+        "a": "G1",
+        "b": "W3"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C4",
+      "type": "has_pronoun",
+      "label": "Eyewitness",
+      "text": "The person with the poison vial is a woman.",
+      "logic": {
+        "kind": "has_pronoun",
+        "b": "W1",
+        "pronoun": "she"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C5",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Grégoire Lombard is not the person with the rope.",
+      "logic": {
+        "kind": "not",
+        "a": "G1",
+        "b": "W2"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C6",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Constance Pasquier is not the person with the rope.",
+      "logic": {
+        "kind": "not",
+        "a": "G3",
+        "b": "W2"
+      },
+      "locked": true,
+      "cost": 1,
+      "unlock_label": "Search warrant",
+      "warrant": "G3"
+    },
+    {
+      "id": "C7",
+      "type": "if_then",
+      "label": "Informant's tip",
+      "text": "If Constance Pasquier is the person with the poison vial, then Andrée Wagner is the person at the Lighthouse.",
+      "logic": {
+        "kind": "if_then",
+        "a": "G3",
+        "b": "W1",
+        "c": "G4",
+        "d": "P2"
+      },
+      "locked": true,
+      "cost": 1,
+      "unlock_label": "Follow lead 2",
+      "warrant": ""
+    }
+  ],
+  "statements": [
+    {
+      "suspect": "G1",
+      "text": "I was at the Harbour Office all night.",
+      "is_lie": false,
+      "claims_place": "P4"
+    },
+    {
+      "suspect": "G2",
+      "text": "I was at the Docks all night.",
+      "is_lie": true,
+      "claims_place": "P1"
+    },
+    {
+      "suspect": "G3",
+      "text": "I was at the Docks all night.",
+      "is_lie": false,
+      "claims_place": "P1"
+    },
+    {
+      "suspect": "G4",
+      "text": "I was at the Lighthouse all night.",
+      "is_lie": false,
+      "claims_place": "P2"
+    }
+  ],
+  "statement_rule": "The innocent tell the truth. The killer always lies.",
+  "hints": [
+    "Start with the forensic report: the murder happened at the Cathedral Steps, with either the flare gun or the poison vial. The other clues tell you which.",
+    "The phone record fixes where Constance Pasquier was. Cross out that place for everyone else.",
+    "Constance Pasquier was carrying the poison vial.",
+    "The flare gun was carried by a man."
+  ],
+  "headlines": [
+    "Marianne Schmitt found dead at the Cathedral Steps",
+    "Four people questioned overnight"
+  ],
+  "ending": {
+    "win": "Vincent Legendre killed Marianne Schmitt with the flare gun at the Cathedral Steps.",
+    "lose": "Three wrong accusations. The killer boarded the night ferry and the case went cold.",
+    "lose_time": "The clock ran out. The killer boarded the night ferry and the case went cold.",
+    "next_level": "Case 10: The Ledger",
+    "cliffhanger": "Before he was taken away, Legendre gave up one name: Sabine Cohen. Her bookkeeper has agreed to testify."
+  },
+  "settings": {
+    "actions": 2,
+    "time_limit_seconds": 540,
+    "questions": 2,
+    "seconds_lost_per_hint": 45
+  }
+}

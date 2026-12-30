@@ -1,0 +1,283 @@
+{
+  "level": 4,
+  "title": "Room 214",
+  "victim": {
+    "name": "Colette Pichon",
+    "age": 47,
+    "job": "travelling saleswoman",
+    "found_at": "Fish Market",
+    "cause_of_death": "a deep wound from a blade or a gunshot wound (not yet confirmed)",
+    "motive": ""
+  },
+  "story": {
+    "intro": "The missing list points to one room at a harbour hotel. By the time you get there, the guest is dead. Colette Pichon was found dead at the Fish Market shortly after dawn. Four people were out that night, each in a different place and each carrying a different item. One of them is the killer.",
+    "rules": "Every suspect was in exactly one place with exactly one item, and no two shared. Use the evidence to fill the grid, then name the killer, the weapon and the place."
+  },
+  "suspects": [
+    {
+      "id": "G1",
+      "name": "Rémy Thomas",
+      "initials": "RT",
+      "pronoun": "he",
+      "job": "receptionist",
+      "relation": "shared an office with the victim",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G2",
+      "name": "Emmanuelle Lemaître",
+      "initials": "EL",
+      "pronoun": "she",
+      "job": "journalist",
+      "relation": "argued with the victim last week",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G3",
+      "name": "Caroline Martineau",
+      "initials": "CM",
+      "pronoun": "she",
+      "job": "ferry captain",
+      "relation": "was being sued by the victim",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G4",
+      "name": "Thibault Laine",
+      "initials": "TL",
+      "pronoun": "he",
+      "job": "pharmacist",
+      "relation": "owed the victim money",
+      "card_ending": "",
+      "phone": ""
+    }
+  ],
+  "weapons": [
+    {
+      "id": "W1",
+      "name": "Pistol",
+      "forensic_sign": "a gunshot wound"
+    },
+    {
+      "id": "W2",
+      "name": "Crowbar",
+      "forensic_sign": "a fractured skull"
+    },
+    {
+      "id": "W3",
+      "name": "Knife",
+      "forensic_sign": "a deep wound from a blade"
+    },
+    {
+      "id": "W4",
+      "name": "Poison vial",
+      "forensic_sign": "toxins in the blood"
+    }
+  ],
+  "places": [
+    {
+      "id": "P1",
+      "name": "Fish Market",
+      "description": ""
+    },
+    {
+      "id": "P2",
+      "name": "Ferry Terminal",
+      "description": ""
+    },
+    {
+      "id": "P3",
+      "name": "Harbour Office",
+      "description": ""
+    },
+    {
+      "id": "P4",
+      "name": "Casino",
+      "description": ""
+    }
+  ],
+  "solution": {
+    "assignments": {
+      "G1": {
+        "weapon": "W3",
+        "place": "P1"
+      },
+      "G2": {
+        "weapon": "W1",
+        "place": "P2"
+      },
+      "G3": {
+        "weapon": "W2",
+        "place": "P3"
+      },
+      "G4": {
+        "weapon": "W4",
+        "place": "P4"
+      }
+    },
+    "killer": "G1",
+    "weapon": "W3",
+    "place": "P1"
+  },
+  "clues": [
+    {
+      "id": "C1",
+      "type": "is",
+      "label": "Forensic report",
+      "text": "Colette Pichon was killed at the Fish Market. The body shows a deep wound from a blade or a gunshot wound; the lab cannot yet say which, so the weapon was either the knife or the pistol.",
+      "logic": {
+        "kind": "either",
+        "a": "P1",
+        "b": "W3",
+        "c": "W1"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C2",
+      "type": "is",
+      "label": "Phone record",
+      "text": "Emmanuelle Lemaître's phone stayed connected at the Ferry Terminal all evening.",
+      "logic": {
+        "kind": "is",
+        "a": "G2",
+        "b": "P2"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C3",
+      "type": "is",
+      "label": "Surveillance match",
+      "text": "Rémy Thomas and the person with the knife are one and the same.",
+      "logic": {
+        "kind": "is",
+        "a": "G1",
+        "b": "W3"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C4",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Caroline Martineau is not the person with the pistol.",
+      "logic": {
+        "kind": "not",
+        "a": "G3",
+        "b": "W1"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C5",
+      "type": "has_pronoun",
+      "label": "Eyewitness",
+      "text": "The person with the pistol is a woman.",
+      "logic": {
+        "kind": "has_pronoun",
+        "b": "W1",
+        "pronoun": "she"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C6",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Thibault Laine is not the person at the Harbour Office.",
+      "logic": {
+        "kind": "not",
+        "a": "G4",
+        "b": "P3"
+      },
+      "locked": true,
+      "cost": 1,
+      "unlock_label": "Search warrant",
+      "warrant": "G2"
+    },
+    {
+      "id": "C7",
+      "type": "not",
+      "label": "Alibi check",
+      "text": "Thibault Laine is not the person with the crowbar.",
+      "logic": {
+        "kind": "not",
+        "a": "G4",
+        "b": "W2"
+      },
+      "locked": true,
+      "cost": 1,
+      "unlock_label": "Follow lead 2",
+      "warrant": ""
+    }
+  ],
+  "statements": [
+    {
+      "suspect": "G1",
+      "text": "I was at the Ferry Terminal all night.",
+      "is_lie": true,
+      "claims_place": "P2"
+    },
+    {
+      "suspect": "G2",
+      "text": "I was at the Ferry Terminal all night.",
+      "is_lie": false,
+      "claims_place": "P2"
+    },
+    {
+      "suspect": "G3",
+      "text": "I was at the Harbour Office all night.",
+      "is_lie": false,
+      "claims_place": "P3"
+    },
+    {
+      "suspect": "G4",
+      "text": "I was at the Casino all night.",
+      "is_lie": false,
+      "claims_place": "P4"
+    }
+  ],
+  "statement_rule": "The innocent tell the truth. The killer always lies.",
+  "hints": [
+    "Start with the forensic report: the murder happened at the Fish Market, with either the knife or the pistol. The other clues tell you which.",
+    "The phone record fixes where Emmanuelle Lemaître was. Cross out that place for everyone else.",
+    "Emmanuelle Lemaître was carrying the pistol.",
+    "The knife was carried by a man."
+  ],
+  "headlines": [
+    "Colette Pichon found dead at the Fish Market",
+    "Four people questioned overnight"
+  ],
+  "ending": {
+    "win": "Rémy Thomas killed Colette Pichon with the knife at the Fish Market.",
+    "lose": "Three wrong accusations. The killer boarded the night ferry and the case went cold.",
+    "lose_time": "The clock ran out. The killer boarded the night ferry and the case went cold.",
+    "next_level": "Case 5: House always wins",
+    "cliffhanger": "The hotel bill was paid in casino chips. Someone at the tables must remember the face."
+  },
+  "settings": {
+    "actions": 2,
+    "time_limit_seconds": 480,
+    "questions": 3,
+    "seconds_lost_per_hint": 30
+  }
+}

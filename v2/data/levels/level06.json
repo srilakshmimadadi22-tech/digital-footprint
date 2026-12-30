@@ -1,0 +1,286 @@
+{
+  "level": 6,
+  "title": "Low tide",
+  "victim": {
+    "name": "Jeanne Benoit",
+    "age": 58,
+    "job": "harbour pilot",
+    "found_at": "Lighthouse",
+    "cause_of_death": "a deep wound from a blade or marks around the neck (not yet confirmed)",
+    "motive": ""
+  },
+  "story": {
+    "intro": "The croupier left a tide table with three dates circled. Tonight is the third, and there is already a body. Jeanne Benoit was found dead at the Lighthouse shortly after dawn. Four people were out that night, each in a different place and each carrying a different item. One of them is the killer.",
+    "rules": "Every suspect was in exactly one place with exactly one item, and no two shared. Use the evidence to fill the grid, then name the killer, the weapon and the place."
+  },
+  "suspects": [
+    {
+      "id": "G1",
+      "name": "Roger Carlier",
+      "initials": "RC",
+      "pronoun": "he",
+      "job": "receptionist",
+      "relation": "was being sued by the victim",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G2",
+      "name": "Arnaude Delahaye",
+      "initials": "AD",
+      "pronoun": "she",
+      "job": "journalist",
+      "relation": "knew the victim's schedule",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G3",
+      "name": "André Breton",
+      "initials": "AB",
+      "pronoun": "he",
+      "job": "antique dealer",
+      "relation": "argued with the victim last week",
+      "card_ending": "",
+      "phone": ""
+    },
+    {
+      "id": "G4",
+      "name": "Antoinette Jourdan",
+      "initials": "AJ",
+      "pronoun": "she",
+      "job": "pharmacist",
+      "relation": "owed the victim money",
+      "card_ending": "",
+      "phone": ""
+    }
+  ],
+  "weapons": [
+    {
+      "id": "W1",
+      "name": "Brass lamp",
+      "forensic_sign": "a heavy blow"
+    },
+    {
+      "id": "W2",
+      "name": "Rope",
+      "forensic_sign": "marks around the neck"
+    },
+    {
+      "id": "W3",
+      "name": "Flare gun",
+      "forensic_sign": "severe burns"
+    },
+    {
+      "id": "W4",
+      "name": "Knife",
+      "forensic_sign": "a deep wound from a blade"
+    }
+  ],
+  "places": [
+    {
+      "id": "P1",
+      "name": "Harbour Office",
+      "description": ""
+    },
+    {
+      "id": "P2",
+      "name": "Cathedral Steps",
+      "description": ""
+    },
+    {
+      "id": "P3",
+      "name": "Old Hotel",
+      "description": ""
+    },
+    {
+      "id": "P4",
+      "name": "Lighthouse",
+      "description": ""
+    }
+  ],
+  "solution": {
+    "assignments": {
+      "G1": {
+        "weapon": "W3",
+        "place": "P3"
+      },
+      "G2": {
+        "weapon": "W2",
+        "place": "P2"
+      },
+      "G3": {
+        "weapon": "W1",
+        "place": "P1"
+      },
+      "G4": {
+        "weapon": "W4",
+        "place": "P4"
+      }
+    },
+    "killer": "G4",
+    "weapon": "W4",
+    "place": "P4"
+  },
+  "clues": [
+    {
+      "id": "C1",
+      "type": "is",
+      "label": "Forensic report",
+      "text": "Jeanne Benoit was killed at the Lighthouse. The body shows a deep wound from a blade or marks around the neck; the lab cannot yet say which, so the weapon was either the knife or the rope.",
+      "logic": {
+        "kind": "either",
+        "a": "P4",
+        "b": "W4",
+        "c": "W2"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C2",
+      "type": "is",
+      "label": "Phone record",
+      "text": "André Breton's phone stayed connected at the Harbour Office all evening.",
+      "logic": {
+        "kind": "is",
+        "a": "G3",
+        "b": "P1"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C3",
+      "type": "if_then",
+      "label": "Informant's tip",
+      "text": "If Roger Carlier is the person with the flare gun, then Arnaude Delahaye is the person at the Cathedral Steps.",
+      "logic": {
+        "kind": "if_then",
+        "a": "G1",
+        "b": "W3",
+        "c": "G2",
+        "d": "P2"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C4",
+      "type": "either",
+      "label": "Partial witness",
+      "text": "The person with the brass lamp is either the person at the Harbour Office or the person at the Cathedral Steps.",
+      "logic": {
+        "kind": "either",
+        "a": "W1",
+        "b": "P1",
+        "c": "P2"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C5",
+      "type": "is",
+      "label": "Surveillance match",
+      "text": "The person with the rope and the person at the Cathedral Steps are one and the same.",
+      "logic": {
+        "kind": "is",
+        "a": "W2",
+        "b": "P2"
+      },
+      "locked": false,
+      "cost": 0,
+      "unlock_label": "",
+      "warrant": ""
+    },
+    {
+      "id": "C6",
+      "type": "not_pronoun",
+      "label": "Eyewitness",
+      "text": "The person at the Lighthouse is not a man.",
+      "logic": {
+        "kind": "not_pronoun",
+        "b": "P4",
+        "pronoun": "he"
+      },
+      "locked": true,
+      "cost": 1,
+      "unlock_label": "Search warrant",
+      "warrant": "G3"
+    },
+    {
+      "id": "C7",
+      "type": "has_pronoun",
+      "label": "Eyewitness",
+      "text": "The person with the rope is a woman.",
+      "logic": {
+        "kind": "has_pronoun",
+        "b": "W2",
+        "pronoun": "she"
+      },
+      "locked": true,
+      "cost": 1,
+      "unlock_label": "Follow lead 2",
+      "warrant": ""
+    }
+  ],
+  "statements": [
+    {
+      "suspect": "G1",
+      "text": "I was at the Old Hotel all night.",
+      "is_lie": false,
+      "claims_place": "P3"
+    },
+    {
+      "suspect": "G2",
+      "text": "I was at the Cathedral Steps all night.",
+      "is_lie": false,
+      "claims_place": "P2"
+    },
+    {
+      "suspect": "G3",
+      "text": "I was at the Harbour Office all night.",
+      "is_lie": false,
+      "claims_place": "P1"
+    },
+    {
+      "suspect": "G4",
+      "text": "I was at the Cathedral Steps all night.",
+      "is_lie": true,
+      "claims_place": "P2"
+    }
+  ],
+  "statement_rule": "The innocent tell the truth. The killer always lies.",
+  "hints": [
+    "Start with the forensic report: the murder happened at the Lighthouse, with either the knife or the rope. The other clues tell you which.",
+    "The phone record fixes where André Breton was. Cross out that place for everyone else.",
+    "André Breton was carrying the brass lamp.",
+    "The knife was carried by a woman."
+  ],
+  "headlines": [
+    "Jeanne Benoit found dead at the Lighthouse",
+    "Four people questioned overnight"
+  ],
+  "ending": {
+    "win": "Antoinette Jourdan killed Jeanne Benoit with the knife at the Lighthouse.",
+    "lose": "Three wrong accusations. The killer boarded the night ferry and the case went cold.",
+    "lose_time": "The clock ran out. The killer boarded the night ferry and the case went cold.",
+    "next_level": "Case 7: The informant",
+    "cliffhanger": "A note in Jeanne's pocket: \"Your informant is blown. Meet tonight or never.\""
+  },
+  "settings": {
+    "actions": 2,
+    "time_limit_seconds": 480,
+    "questions": 2,
+    "seconds_lost_per_hint": 45
+  }
+}
