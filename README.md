@@ -5,7 +5,6 @@ is a logic puzzle with exactly one answer: read the evidence, fill in the
 deduction grid, and name the killer, the weapon and the place before the
 clock runs out.
 
-Intro to Python Programming, MSc AI M1, CentraleSupélec, 2026-2027.
 Team: Srilakshmi Madadi, Tarasha Dugar, Shweta Chatterjee.
 Code: https://github.com/srilakshmimadadi22-tech/digital-footprint
 
